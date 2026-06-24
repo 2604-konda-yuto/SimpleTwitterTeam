@@ -50,28 +50,23 @@ public class UserMessageDao {
 				ps.setInt(3, userId);
 
 				if (!StringUtils.isBlank(searchWord)) {
-					ps.setString(4, searchWord + "%");
+					if (likeSearch.equals("startFrom")) {
+						ps.setString(4, searchWord + "%");
+					} else {
+						ps.setString(4, "%" + searchWord + "%");
+					}
 				}
 			} else {
 				if (!StringUtils.isBlank(searchWord)) {
-					ps.setString(3, searchWord + "%");
-				}
-			}
-
-			if (userId != null) {
-				ps.setInt(3, userId);
-
-				if (!StringUtils.isBlank(searchWord)) {
-					ps.setString(4, "%" + searchWord + "%");
-				}
-			} else {
-				if (!StringUtils.isBlank(searchWord)) {
-					ps.setString(3, "%" + searchWord + "%");
+					if (likeSearch.equals("startFrom")) {
+						ps.setString(3, searchWord + "%");
+					} else {
+						ps.setString(3, "%" + searchWord + "%");
+					}
 				}
 			}
 
 			ResultSet rs = ps.executeQuery();
-
 			List<UserMessage> messages = toUserMessages(rs);
 			return messages;
 		} catch (SQLException e) {
