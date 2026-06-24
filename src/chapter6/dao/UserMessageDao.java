@@ -50,6 +50,18 @@ public class UserMessageDao {
 				ps.setInt(3, userId);
 
 				if (!StringUtils.isBlank(searchWord)) {
+					ps.setString(4, searchWord + "%");
+				}
+			} else {
+				if (!StringUtils.isBlank(searchWord)) {
+					ps.setString(3, searchWord + "%");
+				}
+			}
+
+			if (userId != null) {
+				ps.setInt(3, userId);
+
+				if (!StringUtils.isBlank(searchWord)) {
 					ps.setString(4, "%" + searchWord + "%");
 				}
 			} else {
